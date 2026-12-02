@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en" data-scene="know">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Eli — Governor of Elixir Tech</title>
+<meta name="description" content="Eli is Shaddai's ninth agent, governing Elixir Tech for the Elysium chain and Troy protocol. Know before you trade. No keys, no custody, no signing.">
+<style>
+:root{
+  --lab-black:#1B1C17; --lab-navy:#14347D; --lab-blue:#2E75CF; --lab-sky:#53B7F3; --lab-pale:#82E0FA;
+  --indanthrene:#005070;
+  --sky-pale:#82E0FA; --night-blue:#0C243C; --deep-azure:#00486C;
+  --indanthrene-2:#205080; --deep-navy:#14347D;
+  --ink:#EAF7FF; --mut:#B9D3E6; --panel:rgba(5,20,34,.78); --line:rgba(130,224,250,.34);
+  --scene-ground:#0C243C; --scene-field:#005070; --scene-counter:#82E0FA; --scene-accent:#53B7F3;
+}
+html[data-scene="prove"]{--scene-ground:#14347D;--scene-field:#205080;--scene-counter:#82E0FA;--scene-accent:#82E0FA}
+html[data-scene="refuse"]{--scene-ground:#00486C;--scene-field:#205080;--scene-counter:#14347D;--scene-accent:#53B7F3}
+html[data-scene="prepare"]{--scene-ground:#0C243C;--scene-field:#2E75CF;--scene-counter:#82E0FA;--scene-accent:#82E0FA}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;background:#030914;min-height:100vh;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:-12%;z-index:-3;background:
+  radial-gradient(900px 560px at 18% 8%,rgba(83,183,243,.28),transparent 62%),
+  radial-gradient(760px 520px at 86% 12%,rgba(46,117,207,.30),transparent 64%),
+  radial-gradient(900px 620px at 50% 112%,rgba(83,183,243,.14),transparent 66%),
+  linear-gradient(145deg,#02060d 0%,var(--scene-ground) 38%,#06182b 68%,#02060d 100%);
+  transition:background 900ms ease;animation:fieldDrift 18s ease-in-out infinite alternate}
+body:after{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;opacity:.5;background:
+  linear-gradient(118deg,transparent 0 42%,rgba(130,224,250,.10) 43%,transparent 45% 100%),
+  linear-gradient(64deg,transparent 0 58%,rgba(130,224,250,.07) 59%,transparent 61% 100%),
+  repeating-linear-gradient(97deg,rgba(130,224,250,.035) 0 1px,transparent 1px 74px);
+  mix-blend-mode:screen}
+@keyframes fieldDrift{from{transform:translate3d(-1.5%,-1%,0) scale(1)}to{transform:translate3d(1.5%,1.2%,0) scale(1.04)}}
+.linework{position:fixed;inset:-6%;z-index:-1;pointer-events:none;opacity:.42}
+.linework path{fill:none;stroke:rgba(238,250,255,.78);stroke-width:1.3;stroke-linecap:round;stroke-dasharray:11 4;animation:lineFlow 9s linear infinite}
+.linework path:nth-child(3n){stroke:rgba(130,224,250,.58);animation-duration:13s}
+.linework path:nth-child(5n){stroke:rgba(132,180,204,.48);animation-duration:17s}
+@keyframes lineFlow{to{stroke-dashoffset:-120}}
+/* Scroll-driven cinematic motion: parallax depth + scroll-linked scene light */
+body:before{transform:translate3d(0,calc(var(--sy,0)*-.06px),0)}
+.linework{transform:translate3d(0,calc(var(--sy,0)*.05px),0)}
+.scene{transition:opacity .7s ease,transform .7s ease}
+@media(prefers-reduced-motion:reduce){body:before,.linework{transform:none}}
+
+.wrap{max-width:1160px;margin:auto;padding:22px;position:relative}
+nav{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:8px 0 18px}
+.brand{display:flex;gap:10px;align-items:center;font-weight:850;letter-spacing:.16em}
+.brand svg{filter:drop-shadow(0 0 12px rgba(83,183,243,.75))}
+.links{display:flex;flex-wrap:wrap;gap:8px}.links a{color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:99px;padding:7px 14px;font-size:.86rem;background:rgba(4,18,32,.62)}
+.links a:hover,.links a:focus-visible{border-color:var(--lab-pale);box-shadow:0 0 16px rgba(83,183,243,.28);outline:none}
+.hero{display:grid;grid-template-columns:minmax(300px,1fr) minmax(320px,520px);gap:28px;align-items:center;padding:26px 0 18px}
+.kicker{letter-spacing:.32em;font-size:.72rem;color:var(--lab-pale);text-transform:uppercase}
+h1{font-size:clamp(3rem,8vw,6.2rem);line-height:.92;margin:.12em 0 .08em;letter-spacing:-.04em;background:linear-gradient(94deg,#fff 0%,var(--lab-pale) 28%,var(--lab-sky) 52%,var(--lab-blue) 76%,#BFEAFF 112%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 22px rgba(46,117,207,.28))}
+.lede{font-size:clamp(1.02rem,2vw,1.22rem);color:var(--mut);max-width:640px}.lede b{color:#fff}
+.tag{display:inline-block;padding:3px 10px;border-radius:99px;border:1px solid var(--lab-sky);color:var(--lab-pale);font-size:.72rem;letter-spacing:.06em;margin:2px 3px;vertical-align:middle;background:rgba(4,18,32,.45)}
+.tag.ok{border-color:var(--lab-pale);color:var(--lab-pale)}.tag.bad{border-color:#FF8A8A;color:#FF8A8A}.tag.mut{border-color:var(--deep-navy);color:#CFE3F2}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0 8px}.btn{display:inline-block;text-decoration:none;border-radius:13px;padding:12px 21px;font-weight:750;border:1px solid var(--lab-sky);color:#032033;background:linear-gradient(94deg,var(--lab-pale),var(--lab-sky),var(--lab-blue));box-shadow:0 0 24px rgba(83,183,243,.32)}
+.btn.ghost{background:rgba(4,18,32,.62);color:var(--ink);border-color:var(--line);box-shadow:none}
+.medallion-shell{position:relative;aspect-ratio:1;max-width:540px;margin:auto;width:100%}
+.medallion-shell:before{content:"";position:absolute;inset:6%;border-radius:50%;background:radial-gradient(circle at 38% 30%,rgba(130,224,250,.42),rgba(46,117,207,.18) 38%,rgba(12,36,60,.08) 68%,transparent 72%);filter:blur(2px);animation:pulse 7s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(.985);opacity:.72}50%{transform:scale(1.025);opacity:1}}
+#ornament{width:100%;height:100%;display:block;overflow:visible;filter:drop-shadow(0 0 26px rgba(46,117,207,.36))}
+.ring-slow{transform-origin:300px 300px;animation:spin 54s linear infinite}.ring-rev{transform-origin:300px 300px;animation:spinRev 38s linear infinite}.ring-fast{transform-origin:300px 300px;animation:spin 24s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes spinRev{to{transform:rotate(-360deg)}}
+.wedge{stroke:rgba(234,247,255,.72);stroke-width:1.4;transition:opacity .6s ease,filter .6s ease}.wedge.dim{opacity:.34}.wedge.active{filter:drop-shadow(0 0 10px rgba(130,224,250,.9))}
+.center-core{filter:drop-shadow(0 0 18px rgba(130,224,250,.65))}
+.scene{margin-top:24px;padding:22px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(145deg,rgba(12,36,60,.82),rgba(4,16,29,.78));box-shadow:0 24px 70px rgba(0,0,0,.36),inset 0 1px 0 rgba(255,255,255,.06);backdrop-filter:blur(8px);opacity:.72;transform:translateY(18px) scale(.995);transition:opacity .7s ease,transform .7s ease,border-color .7s ease}
+.scene.is-active{opacity:1;transform:none;border-color:rgba(130,224,250,.58)}
+.scene h2{margin:.05em 0 .45em;font-size:clamp(1.45rem,3vw,2.2rem);letter-spacing:-.02em}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}.card{border:1px solid rgba(130,224,250,.26);border-radius:16px;padding:16px;background:rgba(5,20,34,.66)}
+.card h3{margin:.05em 0 .4em}.small{font-size:.88rem;color:var(--mut)}.stat{font-size:1.65rem;font-weight:850;color:var(--lab-pale)}
+.kit{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}.kit div{border-left:3px solid var(--scene-accent);padding:8px 10px;background:rgba(130,224,250,.06);border-radius:0 10px 10px 0}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.84em;color:#CDEFFF}a{color:var(--lab-pale)}
+footer{margin:38px 0 8px;text-align:center;color:var(--mut);font-size:.86rem}
+.scene-meter{position:fixed;right:16px;top:50%;transform:translateY(-50%);display:grid;gap:8px;z-index:5}.scene-meter i{width:9px;height:9px;border-radius:50%;background:rgba(185,211,230,.35);border:1px solid rgba(255,255,255,.35)}.scene-meter i.on{background:var(--lab-pale);box-shadow:0 0 14px rgba(130,224,250,.9)}
+@media(max-width:820px){.hero{display:flex;flex-direction:column}.medallion-shell{order:-1;max-width:340px;width:min(88vw,340px)}.scene-meter{display:none}}
+@media(max-width:520px){.wrap{padding:16px}.scene{padding:17px;border-radius:18px}}
+/* Cinematic intro */
+#intro{position:fixed;inset:0;z-index:60;background:#02060d;display:grid;place-items:center;transition:opacity .65s ease}
+#intro canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#intro.done{opacity:0;pointer-events:none}
+.intro-title{position:relative;text-align:center;padding:0 20px;opacity:0;transform:translateY(14px) scale(.98);transition:opacity .9s ease,transform .9s ease;pointer-events:none}
+#intro.show-title .intro-title{opacity:1;transform:none}
+.intro-title .it-kicker{letter-spacing:.42em;font-size:.7rem;color:var(--lab-pale);text-transform:uppercase}
+.intro-title .it-name{font-size:clamp(3.4rem,12vw,7.5rem);font-weight:850;letter-spacing:.06em;line-height:1;margin:.08em 0;background:linear-gradient(94deg,#fff,var(--lab-pale) 34%,var(--lab-sky) 58%,var(--lab-blue));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 26px rgba(83,183,243,.45))}
+.intro-title .it-sub{color:var(--mut);font-size:clamp(.92rem,2.4vw,1.1rem);letter-spacing:.14em;text-transform:uppercase}
+.intro-skip{position:absolute;right:18px;bottom:18px;z-index:2;background:rgba(4,18,32,.66);color:var(--ink);border:1px solid var(--line);border-radius:99px;padding:8px 16px;font-size:.82rem;cursor:pointer}
+.intro-skip:hover,.intro-skip:focus-visible{border-color:var(--lab-pale);outline:none}
+body.intro-lock{overflow:hidden}
+html.intro-done .hero{animation:heroIn .9s ease both}
+@keyframes heroIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.scene{opacity:1;transform:none}#intro{display:none}}
+</style>
+</head>
+<body>
+<div id="intro" aria-hidden="true">
+  <div class="intro-title"><div class="it-kicker">Elixir Tech · Ninth Agent</div><div class="it-name">ELI</div><div class="it-sub">Know before you trade</div></div>
+  <button class="intro-skip" type="button">Skip intro</button>
+</div>
+<svg class="linework" id="linework" viewBox="0 0 1200 800" preserveAspectRatio="none" aria-hidden="true"></svg>
+<div class="scene-meter" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
+<div class="wrap">
+<nav>
+  <div class="brand"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2v20M12 2l7 7M12 2L5 9M12 22l7-7M12 22l-7-7" stroke="#53B7F3" stroke-width="1.6"/><circle cx="12" cy="12" r="3.2" fill="#53B7F3"/></svg>ELIXIR · ELI</div>
+  <div class="links"><a href="./">Elixir home</a><a href="./#tools">Tools</a><a href="dashboard/">Dashboard</a><a href="https://github.com/IzzoSol/Elixir-Eli">GitHub</a></div>
+</nav>
+
+<header class="hero">
+  <div>
+    <div class="kicker">Ninth agent · Elixir Tech · SIM</div>
+    <h1>Eli knows before anyone signs.</h1>
+    <p class="lede">Eli is Shaddai's ninth agent, governing <b>Elixir Tech</b> — the tooling we build on Elysium and Troy. His lens is simple: <b>know before you trade</b>. Prove the read, name the freshness, respect the mandate, refuse what cannot be proven.</p>
+    <p><span class="tag">Governor of Elixir Tech</span><span class="tag">SIM</span><span class="tag">No keys</span><span class="tag">No custody</span><span class="tag">No signing</span><span class="tag ok">Fail-closed</span></p>
+    <div class="cta"><a class="btn" href="dashboard/">Open live dashboard</a><a class="btn ghost" href="./#tools">Browse Elixir tools</a></div>
+    <p class="small">Eli is an extra agent alongside Asimov. Neither is part of the Shaddai dashboard build or the realm roster yet — Eli's home for now is Elixir Tech.</p>
+  </div>
+  <div class="medallion-shell" aria-label="Original radial ornament medallion for Eli">
+    <svg id="ornament" viewBox="0 0 600 600" role="img" aria-labelledby="ornTitle ornDesc">
+      <title id="ornTitle">Eli radial medallion</title><desc id="ornDesc">Original concentric segmented rings with patterned wedges around a glowing Eli core.</desc>
+      <defs>
+        <radialGradient id="coreGrad" cx="38%" cy="30%" r="72%"><stop offset="0" stop-color="#EAFBFF"/><stop offset=".32" stop-color="#82E0FA"/><stop offset=".62" stop-color="#2E75CF"/><stop offset="1" stop-color="#0C243C"/></radialGradient>
+        <pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="2" fill="rgba(234,247,255,.75)"/><circle cx="13" cy="13" r="1.4" fill="rgba(130,224,250,.7)"/></pattern>
+        <pattern id="lines" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(24)"><path d="M0 8H16" stroke="rgba(234,247,255,.65)" stroke-width="2"/></pattern>
+        <pattern id="chevrons" width="22" height="16" patternUnits="userSpaceOnUse"><path d="M1 12L11 3L21 12" fill="none" stroke="rgba(234,247,255,.7)" stroke-width="2"/></pattern>
+      </defs>
+      <g id="ringOuter" class="ring-slow"></g>
+      <g id="ringMid" class="ring-rev"></g>
+      <g id="ringInner" class="ring-fast"></g>
+      <g class="center-core">
+        <circle cx="300" cy="300" r="86" fill="url(#coreGrad)" stroke="rgba(234,247,255,.85)" stroke-width="2"/>
+        <circle cx="300" cy="300" r="62" fill="none" stroke="rgba(191,234,255,.66)" stroke-width="2"/>
+        <path d="M300 238 L322 286 L372 300 L322 314 L300 362 L278 314 L228 300 L278 286 Z" fill="rgba(234,247,255,.16)" stroke="rgba(234,247,255,.8)" stroke-width="2"/>
+        <circle cx="300" cy="300" r="18" fill="#BFEAFF"/>
+        <text x="300" y="307" text-anchor="middle" font-size="17" font-weight="800" fill="#0C243C">ELI</text>
+      </g>
+    </svg>
+  </div>
+</header>
+
+<section class="scene is-active" data-scene="know" id="know">
+  <div class="kicker">Scene 01 · Know</div>
+  <h2>Read the chain before the story.</h2>
+  <div class="grid">
+    <div class="card"><h3>Elysium live read <span class="tag" id="liveTag">LIVE read: pending</span></h3><p>Chain ID <span class="stat" id="chainId">UNKNOWN</span></p><p>Block <span class="stat" id="blockNum">UNKNOWN</span></p><p class="small">Browser JSON-RPC against <code>rpc.elysium.kinetiq.xyz</code>. Failure stays UNKNOWN.</p></div>
+    <div class="card"><h3>Snapshot proof <span class="tag">SNAPSHOT · 2026-12-01</span></h3><p class="small">Block 14794725: oracle price PROVEN, TWAP 3600s PROVEN within 5 bps, agent-lane config PROVEN, mandate account UNKNOWN — none exist.</p><p class="small">A snapshot is evidence at a named block, not a live quote.</p></div>
+    <div class="card"><h3>Registry state <span class="tag">SIM</span></h3><p class="small">Eli's registry wiring is validated locally: 37 tools · 5 workflows. It is labelled SIM until a deployed signed-in surface proves it live.</p></div>
+  </div>
+</section>
+
+<section class="scene" data-scene="prove" id="prove">
+  <div class="kicker">Scene 02 · Prove</div>
+  <h2>The same center changes on changing grounds.</h2>
+  <p class="small">Eli's panels use simultaneous contrast deliberately: the proof stays constant while the ground shifts beneath it. The center does not move — the ground changes what the eye believes. That is why Elixir labels the ground, the freshness, and the source before it lets a number speak. Watch the medallion as you scroll: its wedges re-light with each scene while the core holds steady.</p>
+</section>
+
+<section class="scene" data-scene="refuse" id="refuse">
+  <div class="kicker">Scene 03 · Refuse</div>
+  <h2>Unknown is a refusal, not a guess.</h2>
+  <div class="grid">
+    <div class="card"><h3>Laws before leverage</h3><p class="small">Unsigned intents only. Humans sign. Leverage above 3× is blocked, price impact above 5% is blocked, stale or missing inputs fail closed, and refusals are logged.</p></div>
+    <div class="card"><h3>Cost before charge</h3><p class="small">Eli shows cost before charge and prepares only inside mandate caps. No keys, no custody, no signing, no live funds through this code.</p></div>
+    <div class="card"><h3>Honest labels</h3><p class="small"><span class="tag ok">LIVE</span> proven now · <span class="tag">SNAPSHOT</span> proven at a named block · <span class="tag">SIM</span> simulation · <span class="tag mut">PROPOSAL</span> design only.</p></div>
+  </div>
+</section>
+
+<section class="scene" data-scene="prepare" id="prepare">
+  <div class="kicker">Scene 04 · Prepare</div>
+  <h2>Eli carries the Elixir kit.</h2>
+  <div class="kit">
+    <div><b>Mandate health</b><br><span class="small">Completeness, freshness, caps, and readiness.</span></div>
+    <div><b>Oracle freshness</b><br><span class="small">Corroboration, staleness, TWAP discipline.</span></div>
+    <div><b>Read round-trips</b><br><span class="small">Chain, code, config, and account existence.</span></div>
+    <div><b>Lane quoting</b><br><span class="small">Mandate lane vs public lane, labelled by source.</span></div>
+    <div><b>Launch readiness</b><br><span class="small">Liquidity, curves, points, and planner checks.</span></div>
+    <div><b>Kill switch</b><br><span class="small">Armed, latched, and refusal-logged.</span></div>
+  </div>
+  <p class="small">Trio roles: Eli = blockchain/crypto specialist · ZEROX = finances, money, budgeting, trades · Asimov = robotics, tech, and AI infrastructure. Eli prepares; humans sign.</p>
+  <div class="cta"><a class="btn" href="./#tools">See the tools</a><a class="btn ghost" href="https://github.com/IzzoSol/Elixir-Eli/tree/main/tools">Tools on GitHub</a></div>
+</section>
+
+<footer><p>Built by Shaddai · Elixir Tech · Know before you trade.</p><p>Original radial ornament implementation. Reference plates guide the grammar; shipped art stays ours.</p></footer>
+</div>
+<script>
+(function(){
+  var NS='http://www.w3.org/2000/svg';
+  function el(name,attrs){var n=document.createElementNS(NS,name);for(var k in attrs)n.setAttribute(k,attrs[k]);return n}
+  function polar(cx,cy,r,deg){var a=(deg-90)*Math.PI/180;return [cx+r*Math.cos(a),cy+r*Math.sin(a)]}
+  function wedge(cx,cy,r1,r2,a1,a2){var p1=polar(cx,cy,r2,a1),p2=polar(cx,cy,r2,a2),p3=polar(cx,cy,r1,a2),p4=polar(cx,cy,r1,a1);var large=(a2-a1)>180?1:0;return 'M'+p1[0].toFixed(2)+' '+p1[1].toFixed(2)+' A'+r2+' '+r2+' 0 '+large+' 1 '+p2[0].toFixed(2)+' '+p2[1].toFixed(2)+' L'+p3[0].toFixed(2)+' '+p3[1].toFixed(2)+' A'+r1+' '+r1+' 0 '+large+' 0 '+p4[0].toFixed(2)+' '+p4[1].toFixed(2)+' Z'}
+  var grounds=['#005070','#0B3D66','#0C243C','#205080','#00486C','#14347D','#14347D','#2E75CF'];
+  var lights=['#82E0FA','#82E0FA','#53B7F3','#BFEAFF','#14347D','#2E75CF'];
+  function ring(id,r1,r2,count,offset,patternEvery){var g=document.getElementById(id);if(!g)return;for(var i=0;i<count;i++){var a1=offset+i*360/count+1.2,a2=offset+(i+1)*360/count-1.2;var fill=i%patternEvery===0?'url(#'+['dots','lines','chevrons'][i%3]+')':grounds[i%grounds.length];var p=el('path',{d:wedge(300,300,r1,r2,a1,a2),fill:fill,'class':'wedge','data-wedge':i});g.appendChild(p);var mid=(a1+a2)/2;var c=polar(300,300,(r1+r2)/2,mid);g.appendChild(el('circle',{cx:c[0],cy:c[1],r:i%2?3:4.5,fill:lights[i%lights.length],opacity:.82}))}}
+  ring('ringOuter',238,286,18,0,3); ring('ringMid',176,232,14,12,4); ring('ringInner',104,168,12,-8,3);
+  var seed=20261201; function rnd(){seed=(seed*1664525+1013904223)>>>0;return seed/4294967296}
+  var lw=document.getElementById('linework');
+  for(var i=0;i<240;i++){var x=rnd()*1200,y=rnd()*800,len=26+rnd()*72,ang=rnd()*Math.PI*2;var d='M'+x.toFixed(1)+' '+y.toFixed(1);for(var s=0;s<5;s++){x+=Math.cos(ang)*len/5+(rnd()-.5)*18;y+=Math.sin(ang)*len/5+(rnd()-.5)*18;ang+=(rnd()-.5)*1.4;d+=' Q'+(x+(rnd()-.5)*22).toFixed(1)+' '+(y+(rnd()-.5)*22).toFixed(1)+' '+x.toFixed(1)+' '+y.toFixed(1)}var p=el('path',{d:d});p.style.animationDelay=(-rnd()*12)+'s';lw.appendChild(p)}
+  var scenes=[].slice.call(document.querySelectorAll('.scene'));var dots=[].slice.call(document.querySelectorAll('.scene-meter i'));
+  function setScene(name){document.documentElement.setAttribute('data-scene',name);scenes.forEach(function(s,i){var on=s.getAttribute('data-scene')===name;s.classList.toggle('is-active',on);if(dots[i])dots[i].classList.toggle('on',on)});var idx=scenes.findIndex(function(s){return s.getAttribute('data-scene')===name});document.querySelectorAll('.wedge').forEach(function(w,i){w.classList.toggle('active',i%4===idx);w.classList.toggle('dim',i%4!==idx)})}
+  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)setScene(e.target.getAttribute('data-scene'))})},{rootMargin:'-28% 0px -58% 0px',threshold:0});scenes.forEach(function(s){io.observe(s)})}
+
+  var ticking=false;function onScroll(){if(!ticking){ticking=true;requestAnimationFrame(function(){document.documentElement.style.setProperty('--sy',String(window.scrollY||0));ticking=false})}}
+  if(!window.matchMedia||!window.matchMedia('(prefers-reduced-motion: reduce)').matches){window.addEventListener('scroll',onScroll,{passive:true});onScroll()}
+  setScene('know');
+  var RPC='https://rpc.elysium.kinetiq.xyz';
+  function rpc(method,params){return fetch(RPC,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:1,method:method,params:params||[]})}).then(function(r){if(!r.ok)throw new Error('rpc');return r.json()}).then(function(j){if(!j||j.result===undefined)throw new Error('rpc');return j.result})}
+  function set(id,v){var e=document.getElementById(id);if(e)e.textContent=v}
+  rpc('eth_chainId').then(function(v){set('chainId',parseInt(v,16));set('liveTag','LIVE read: ok')}).catch(function(){set('liveTag','LIVE read: UNKNOWN')});
+  rpc('eth_blockNumber').then(function(v){set('blockNum',parseInt(v,16).toLocaleString('en-US'))}).catch(function(){});
+})();
+</script>
+<script>(function(){function clear(){var r=document.getElementById('intro');if(r&&!document.documentElement.classList.contains('intro-done')){document.documentElement.classList.add('intro-done');document.body.classList.remove('intro-lock');if(r.parentNode)r.parentNode.removeChild(r)}}function check(){var r=document.getElementById('intro');if(!r||document.documentElement.classList.contains('intro-done'))return;if(r.dataset&&r.dataset.started==='1'){setTimeout(check,1200);return}clear()}setTimeout(check,4500);setTimeout(function(){var r=document.getElementById('intro');if(!(r&&r.dataset&&r.dataset.started==='1'&&/intro-hold/.test(location.search)))clear()},12000);})();</script>
+<script type="module" src="assets/intro.js"></script>
+</body>
+</html>
