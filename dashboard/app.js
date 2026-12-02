@@ -134,4 +134,85 @@
   });
   renderKillSwitch();
   renderRefusals();
+
+  // Unsigned transaction emission (SIM / paper-then-sign). Selectors
+  // verified 2026-12-02 in live bytecode (block 15391964). Encoding
+  // only — no wallet connect, no signing, no broadcast from this page.
+  var TX = {
+    factory: '0x6f043507729D617c78235dE20Bd4812b44be5E46',
+    agentLaneHook: '0x98e560081FE827BB718160a0fe5530E87331E0C4',
+    hermesHook: '0x36c08b0DFc91Ce8a0d47957bC428981F9939a0C0',
+    poolManager: '0xE2e105d3F7209A9DA11f83cCf3E7398a753823F1',
+    selCreate: '0xefc81a8c', selSetPool: '0x3cd93105', selSwap: '0xb43aa260',
+    selRegister: '0xfef2673f', selInitialize: '0x6276cbbe',
+  };
+  function txOut(obj) { document.getElementById('txOut').textContent = JSON.stringify(obj, null, 2); }
+  function isAddr(v) { return /^0x[0-9a-fA-F]{40}$/.test(v || ''); }
+  function wAddr(v) { return v.toLowerCase().replace(/^0x/, '').padStart(64, '0'); }
+  function wUint(v) {
+    try { var b = BigInt(v); if (b < 0n) return null; return b.toString(16).padStart(64, '0'); } catch (e) { return null; }
+  }
+  function wInt(v) {
+    try { var b = BigInt(v); return (b < 0n ? (1n << 256n) + b : b).toString(16).padStart(64, '0'); } catch (e) { return null; }
+  }
+  function wBool(v) { return (v ? '1' : '0').padStart(64, '0'); }
+  function poolKeyWords(hooks) {
+    var c0 = document.getElementById('txC0').value.trim();
+    var c1 = document.getElementById('txC1').value.trim();
+    var fee = wUint(document.getElementById('txFee').value);
+    var tick = wInt(document.getElementById('txTick').value);
+    if (!isAddr(c0) || !isAddr(c1) || !fee || !tick) return null;
+    try { if (BigInt(c0) >= BigInt(c1)) return null; } catch (e) { return null; }
+    return wAddr(c0) + wAddr(c1) + fee + tick + wAddr(hooks);
+  }
+  function accountGate() {
+    var account = document.getElementById('txAccount').value.trim();
+    var exists = document.getElementById('txAccountExists').checked === true;
+    if (!isAddr(account) || !exists) return null;
+    return account;
+  }
+  function unsignedTx(to, method, data) {
+    return { kind: 'unsigned-tx', chainId: 99901, to: to, value: '0', method: method, data: data, calldata: data,
+      signable: true, signing: 'user-wallet-only', label: 'SIM',
+      execution: 'none — unsigned transaction prepared for wallet review; no keys, no signing, no broadcast' };
+  }
+  function txBlocked(blockers) {
+    txOut({ status: 'UNKNOWN', label: 'SIM', signable: false, blockers: blockers,
+      execution: 'none — no unsigned transaction emitted; stale or unproven inputs fail closed' });
+  }
+  document.getElementById('txCreate').addEventListener('click', function () {
+    if (killSwitch.engaged) return txBlocked(['kill-switch-clear']);
+    txOut(unsignedTx(TX.factory, 'create()', TX.selCreate));
+  });
+  document.getElementById('txSetPool').addEventListener('click', function () {
+    var account = accountGate(); var key = poolKeyWords(TX.agentLaneHook);
+    if (killSwitch.engaged) return txBlocked(['kill-switch-clear']);
+    if (!account) return txBlocked(['mandate-account-unknown']);
+    if (!key) return txBlocked(['pool-key']);
+    txOut(unsignedTx(account, 'setPool((address,address,uint24,int24,address),bool,bool,uint64)',
+      TX.selSetPool + key + wBool(true) + wBool(false) + wUint(0)));
+  });
+  document.getElementById('txSwap').addEventListener('click', function () {
+    var account = accountGate(); var key = poolKeyWords(TX.agentLaneHook);
+    var amountIn = wUint(document.getElementById('txAmountIn').value.trim());
+    var minOut = wUint(document.getElementById('txMinOut').value.trim());
+    var deadline = wUint(document.getElementById('txDeadline').value);
+    var brakes = document.getElementById('txBrakesClear').checked === true;
+    if (killSwitch.engaged) return txBlocked(['kill-switch-clear']);
+    if (!account) return txBlocked(['mandate-account-unknown']);
+    if (!brakes) return txBlocked(['brakes-clear']);
+    if (!key || !amountIn || !minOut || !deadline) return txBlocked(['swap-inputs']);
+    txOut(unsignedTx(account, 'swap((address,address,uint24,int24,address),bool,uint256,uint256,uint256)',
+      TX.selSwap + key + wBool(document.getElementById('txZeroForOne').checked === true) + amountIn + minOut + deadline));
+  });
+  document.getElementById('txSister').addEventListener('click', function () {
+    var sister = poolKeyWords(TX.hermesHook);
+    var main = poolKeyWords('0x0000000000000000000000000000000000000000');
+    if (killSwitch.engaged) return txBlocked(['kill-switch-clear']);
+    if (!sister || !main) return txBlocked(['pool-key']);
+    txOut({ status: 'sister-register-prepared', label: 'SIM', signable: true,
+      note: 'Register on Hermes first; initialize at the main pool sqrt price and seed from your wallet next. Main-pool liveness/price must be proven before signing.',
+      tx: unsignedTx(TX.hermesHook, 'register((address,address,uint24,int24,address),(address,address,uint24,int24,address),bool)',
+        TX.selRegister + sister + main + wBool(true)) });
+  });
 })();

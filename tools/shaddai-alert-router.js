@@ -11,8 +11,26 @@
 // cooldown window. Unknown conditions fail closed as high severity
 // rather than being silently dropped.
 
+const { evaluateBrakes } = require('./shaddai-brakes.js');
+
 const SEVERITY = {
   'stale-feed': 'high',
+  'oracle-fresh': 'high',
+  'twap-fresh': 'high',
+  'oracle-band': 'high',
+  'drawdown-cap': 'critical',
+  'per-trade-budget': 'medium',
+  'daily-budget': 'high',
+  'mandate-not-expired': 'medium',
+  'mandate-not-halted': 'critical',
+  'kill-switch-clear': 'critical',
+  'mandate-account-unknown': 'medium',
+  'leash-target': 'critical',
+  'leash-selector': 'critical',
+  'leash-per-tx': 'high',
+  'leash-recipient': 'critical',
+  'leash-expiry': 'medium',
+  'leash-withdraw': 'critical',
   'deviation-breach': 'high',
   'wide-confidence': 'medium',
   'daily-circuit-breaker': 'high',
@@ -85,4 +103,28 @@ function routeAlerts(args) {
   };
 }
 
-module.exports = { routeAlerts, classifyBlocker, SEVERITY };
+// Mandate alert hookup: drawdown/freshness/budget brakes become
+// routed alerts with severities. Prepare-only — nothing is sent.
+function routeMandateAlerts(args) {
+  const a = args || {};
+  const brakes = evaluateBrakes(a);
+  const events = brakes.blockers.map((blocker) => ({ blocker, atSeconds: a.nowSeconds }));
+  if (a.mandate && a.mandate.accountExists !== true) {
+    events.push({ blocker: 'mandate-account-unknown', atSeconds: a.nowSeconds });
+  }
+  const routed = routeAlerts({ events, nowSeconds: a.nowSeconds, cooldownSeconds: a.cooldownSeconds });
+  return {
+    ok: routed.ok,
+    status: routed.status,
+    label: 'SIM',
+    execution: 'none — prepare-only manifest; nothing is sent and no credentials are held',
+    brakes,
+    highestSeverity: routed.highestSeverity,
+    alerts: routed.alerts,
+    suppressed: routed.suppressed,
+    findings: routed.findings,
+    blockers: routed.blockers,
+  };
+}
+
+module.exports = { routeAlerts, routeMandateAlerts, classifyBlocker, SEVERITY };

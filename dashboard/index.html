@@ -40,6 +40,34 @@ input,select{background:#06202f;color:var(--txt);border:1px solid var(--line);bo
 <p class="small">Hermes: LP-arbitrage hook. Poseidon: oracle feed + hook. PoolManager: Uniswap v4. Gap surcharge not quoted — labelled, not invented.</p></section>
 </div>
 
+<section class="card" style="margin-top:16px"><h2>Mandate Passport <span class="tag">SNAPSHOT</span> <span class="tag">SIM</span></h2>
+<p class="small">The receipt layer for agent mandates: every verified check, preparation, and honest refusal becomes a hash-chained receipt. Reputation is counts-only — no win rate, no PnL, no star rating. Demo passport below was generated 2026-12-01 EST by <code>tools/build-passport-snapshot.js</code> from dated demo inputs; it is evidence the layer works, not a live agent record.</p>
+<p>Agent: <b id="ppAgent">UNKNOWN</b> · Tier: <b id="ppTier">UNKNOWN</b> · Verified receipts: <b id="ppCount">UNKNOWN</b></p>
+<p class="small">Proven: <b id="ppProven">—</b> · Prepared: <b id="ppPrepared">—</b> · Refused: <b id="ppRefused">—</b> · Unknown: <b id="ppUnknown">—</b></p>
+<p class="small">Last proven: <span id="ppLastProven">UNKNOWN</span></p>
+<p class="small">Merkle root: <code id="ppRoot" style="overflow-wrap:anywhere">UNKNOWN</code></p>
+<p class="small">Ledger head: <code id="ppHead" style="overflow-wrap:anywhere">UNKNOWN</code></p>
+<p class="small">Receipts (action · status · blockers):</p><pre id="ppReceipts">Passport snapshot unavailable — UNKNOWN.</pre>
+<p class="small">Counts-only publication. A proven receipt needs block-anchored evidence; local checks stay SIM until anchored. Tampering breaks the hash chain and fails verification closed.</p></section>
+
+<section class="card" style="margin-top:16px"><h2>Unsigned transactions <span class="tag">SIM</span> <span class="tag gold">PAPER-THEN-SIGN</span></h2>
+<p class="small">One brain, two wallets, no custody: Shaddai thinks, PayBox spends on Solana, Elixir is the Elysium hands. This dashboard is the proof/sign room — it emits unsigned transactions for your wallet to review. Wallet connect belongs here, never in the TG bot. Write ABIs verified 2026-12-02 (selectors in live bytecode, block 15391964): <code>create()</code>, <code>setPool(PoolKey,bool,bool,uint64)</code>, <code>swap(PoolKey,bool,uint256,uint256,uint256)</code>, Hermes <code>register</code>, PoolManager <code>initialize</code>. SetPool/swap stop at paper until a mandate account exists onchain; stale oracle/TWAP emits nothing signable.</p>
+<p class="small">Free proof seat: TG bot, dashboard, oracle green/UNKNOWN, paper sim, health card — $0 if you never sign. Pay only on click: $5 create · $8 sister · $3 alert · $15 hours pack. Optional $40/mo seat only after a live mandate with volume. Offchain USDC; no Troy gap skim; no pad coin.</p>
+<label>Mandate account (blank until one exists)<input id="txAccount" type="text" placeholder="0x…"></label>
+<label class="small"><input id="txAccountExists" type="checkbox" style="width:auto"> Account exists onchain (isAccount proven)</label>
+<label>Currency0<input id="txC0" type="text" placeholder="0x…"></label>
+<label>Currency1<input id="txC1" type="text" placeholder="0x…"></label>
+<label>Fee pips<input id="txFee" type="number" value="3000"></label>
+<label>Tick spacing<input id="txTick" type="number" value="60"></label>
+<label>Amount in (base units)<input id="txAmountIn" type="text" placeholder="1000000"></label>
+<label>Min out (base units)<input id="txMinOut" type="text" placeholder="990000"></label>
+<label>Deadline (unix seconds)<input id="txDeadline" type="number"></label>
+<label class="small"><input id="txZeroForOne" type="checkbox" style="width:auto" checked> zeroForOne</label>
+<label class="small"><input id="txBrakesClear" type="checkbox" style="width:auto"> Brakes clear (fresh oracle/TWAP, in band, under drawdown/budget caps)</label>
+<p><button id="txCreate">Prepare create()</button> <button id="txSetPool">Prepare setPool</button> <button id="txSwap">Prepare swap</button> <button id="txSister">Prepare sister</button></p>
+<pre id="txOut">No unsigned transaction prepared. UNKNOWN until inputs prove out.</pre>
+<p class="small">HyperCore gate/hedged/TWAP previews stay paper until the write upgrade is live; kill switch latched above halts preparation.</p></section>
+
 <section class="card" style="margin-top:16px"><h2>Deployed contracts <span class="tag gold">Mainnet · README 2026-12-01</span> <span class="tag">LIVE code check</span></h2>
 <div class="tablewrap"><table><thead><tr><th>Contract</th><th>Address</th><th>Role</th><th>Code</th></tr></thead><tbody id="contracts"></tbody></table></div>
 <p class="small">Mainnet addresses from the Troy README (read 2026-12-01). “Code” = live <code>eth_getCode</code> result when RPC is reachable; otherwise UNKNOWN. On testnet view these remain Mainnet addresses — labelled, not switched.</p></section>
@@ -68,4 +96,26 @@ input,select{background:#06202f;color:var(--txt);border:1px solid var(--line);bo
 <p class="small">Upstream Troy contracts are <b>unaudited</b> per their README and licensed BSL-1.1 (non-production use; change date 2028-11-27). This dashboard is an open-source contribution, <b>not production-ready</b>, and not financial advice. Verify addresses independently. Nothing here moves value; any future signing happens only in your own wallet after your explicit approval.</p>
 <p class="small">Upstream: <a href="https://github.com/troy-protocol/troy-protocol">troy-protocol/troy-protocol</a> · Fork: <a href="https://github.com/IzzoSol/troy-protocol-ShaddaiAI-Izzo-">IzzoSol/troy-protocol-ShaddaiAI-Izzo-</a> · Built by Shaddai. Upstream attribution and license preserved.</p></section>
 </div>
-<script src="config.js"></script><script src="laws.js"></script><script src="app.js"></script></body></html>
+<script src="config.js"></script><script src="laws.js"></script><script src="passport-data.js"></script><script src="app.js"></script>
+<script>
+(function () {
+  var snap = window.ELIXIR_PASSPORT_SNAPSHOT;
+  function set(id, value) { var el = document.getElementById(id); if (el) el.textContent = value; }
+  if (!snap || typeof snap !== 'object' || !snap.counts) return; // stays UNKNOWN — fail closed
+  set('ppAgent', String(snap.agentId || 'UNKNOWN'));
+  set('ppTier', String(snap.tier || 'UNKNOWN'));
+  set('ppCount', String(snap.verifiedReceipts != null ? snap.verifiedReceipts : 'UNKNOWN'));
+  set('ppProven', String(snap.counts.proven != null ? snap.counts.proven : '—'));
+  set('ppPrepared', String(snap.counts.prepared != null ? snap.counts.prepared : '—'));
+  set('ppRefused', String(snap.counts.refused != null ? snap.counts.refused : '—'));
+  set('ppUnknown', String(snap.counts.unknown != null ? snap.counts.unknown : '—'));
+  set('ppLastProven', String(snap.lastProvenAt || 'UNKNOWN'));
+  set('ppRoot', String(snap.merkleRoot || 'UNKNOWN'));
+  set('ppHead', String(snap.ledgerHeadHash || 'UNKNOWN'));
+  var rows = Array.isArray(snap.receipts) ? snap.receipts : [];
+  set('ppReceipts', rows.length ? rows.map(function (r) {
+    return '#' + r.index + ' ' + r.actionType + ' · ' + r.status + ' · ' + r.label
+      + (r.blockers && r.blockers.length ? ' · ' + r.blockers.join(', ') : '');
+  }).join('\n') : 'Passport snapshot unavailable — UNKNOWN.');
+})();
+</script></body></html>

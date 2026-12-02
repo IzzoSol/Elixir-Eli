@@ -24,6 +24,16 @@ No install step, no network. You will see a mandate graded, a paper intent check
 | `shaddai-builder-fee.js` | Is this builder eligible to earn a fee, and is the requested fee inside every cap? |
 | `shaddai-mandate-risk.js` | How much leverage is really on, how far is liquidation, and is today's budget spent? |
 | `shaddai-twap-planner.js` | How should this order be sliced over time so no slice moves the market too far? |
+| `shaddai-unsigned-tx.js` | Which unsigned create/setPool/swap/sister transactions can a wallet review, with ABIs verified against live bytecode? |
+| `shaddai-agent-leash.js` | Is this agent call inside the signed scope — target, selector, cap, recipient, expiry — and never a withdrawal? |
+| `shaddai-brakes.js` | Do drawdown, oracle-band, freshness, and budget brakes allow emission, or does Elixir emit nothing? |
+| `shaddai-seat-pricing.js` | What does the free proof seat include, and what do create/sister/alert clicks cost? |
+| `shaddai-stream-guard.js` | When does a TWAP slice stream emit, halt, or wait out its cooldown? |
+| `shaddai-lp-drip-planner.js` | How does captured sister-pool profit split between LPs, Troy, and cashback — conserved to the wei? |
+| `shaddai-factory-create-intent.js` | What unsigned MandateFactory `create()` transaction can Shaddai prepare for wallet review? |
+| `shaddai-sister-pool-helper.js` | What unsigned Hermes register + initialize transactions follow from a paper-ready launcher plan? |
+| `shaddai-unsigned-slice-wallet.js` | How do TWAP slices become unsigned swap transactions once a mandate exists and brakes are clear? |
+| `shaddai-hypercore-paper.js` | How does the HyperCore gate stay mocked paper until live evidence exists, with kill-switch receipts? |
 | `shaddai-dynamic-fee.js` | What directional fee would this pool quote after the recent price moves? |
 | `shaddai-feed-monitor.js` | Is this oracle feed live — fresh heartbeat, tight deviation, tight confidence? |
 | `shaddai-hook-registry.js` | Is this hook registry entry structurally valid for Elysium? (Valid is not the same as safe.) |
@@ -41,6 +51,22 @@ No install step, no network. You will see a mandate graded, a paper intent check
 | `shaddai-twap-window.js` | Is this TWAP window actually covered — anchored, gap-checked, and fresh — before its average is quoted? |
 | `shaddai-code-presence.js` | Is code really deployed at these addresses on chain 99901, at the sizes that were verified? |
 | `shaddai-freshness-grade.js` | What is the honest grade for this bundle of reads, and which read is closest to going stale? |
+| `shaddai-funding-monitor.js` | What is funding doing, and is it fresh? |
+| `shaddai-hook-checker.js` | Does this hook pass safety checks? |
+| `shaddai-kill-switch.js` | Is the kill switch armed and latched correctly? |
+| `shaddai-mandate-ticket.js` | Is this mandate ticket valid and unexpired? |
+| `shaddai-vault-metrics.js` | What are the vault metrics, honestly labelled? |
+| `shaddai-buyback-burn.js` | How does proven treasury revenue split across buyback-burn, liquidity, and hold inside impact gates? |
+| `shaddai-creator-rewards-router.js` | How do proven creator rewards route across mandate desk, liquidity, buyback/burn, and hold — paper only? |
+| `shaddai-holder-airdrop.js` | How is a duration-weighted holder airdrop allocated under anti-sybil floors and caps — paper only? |
+| `shaddai-launch-liquidity.js` | What pool liquidity and lock plan does this launch raise imply? |
+| `shaddai-launchpad-bridge.js` | How do launchpad and Troy pool economics compare for migration or dual-listing? |
+| `shaddai-paper-league.js` | How do paper-desk results rank internally after drawdown penalties? (Internal only, not for publication.) |
+| `shaddai-revenue-share.js` | How does proven platform revenue split across its buckets, exactly? |
+| `shaddai-troy-bridge.js` | What is the Troy bridge verification status? (PROPOSAL — fail-closed until a live round-trip is proven.) |
+| `elixir-receipt-ledger.js` | What has this agent actually proven? Hash-chained Mandate Passport receipts, counts-only reputation, Merkle proofs. |
+| `elixir-receipt-emitters.js` | How do tool outputs become passport receipts without ever being upgraded past their evidence? |
+| `build-passport-snapshot.js` | Regenerates the dashboard Mandate Passport snapshot from dated demo inputs, deterministically. |
 
 ## Live proof, not promises
 
@@ -56,13 +82,17 @@ That last line is the point of this toolkit: a failed check reads `unknown`, nev
 ## Run the tests
 
 ```sh
-node tools/shaddai-mandate-health.test.js     # 12 checks
-node tools/shaddai-oracle-freshness.test.js   # 12 checks
-node tools/shaddai-read-roundtrip.test.js     # 15 checks
-node tools/shaddai-lane-quote.test.js         # 10 checks
+node tools/shaddai-mandate-health.test.js     # 21 checks
+node tools/shaddai-oracle-freshness.test.js   # 16 checks
+node tools/shaddai-connection-proof.test.js   # 4 checks (offline; the tool itself is a live, read-only RPC check)
+node tools/shaddai-read-roundtrip.test.js     # 20 checks
+node tools/shaddai-lane-quote.test.js         # 13 checks
 node tools/shaddai-builder-fee.test.js        # 14 checks
 node tools/shaddai-mandate-risk.test.js       # 11 checks
 node tools/shaddai-twap-planner.test.js       # 12 checks
+node tools/shaddai-paper-sign.test.js         # 14 checks
+node tools/shaddai-unsigned-tx.test.js        # 15 checks
+node tools/shaddai-stream-guard.test.js       # 10 checks
 node tools/shaddai-dynamic-fee.test.js        # 8 checks
 node tools/shaddai-feed-monitor.test.js       # 8 checks
 node tools/shaddai-hook-registry.test.js      # 10 checks
@@ -70,17 +100,29 @@ node tools/shaddai-lane-eligibility.test.js   # 10 checks
 node tools/shaddai-alert-router.test.js       # 8 checks
 node tools/shaddai-launcher-liquidity.test.js # 27 checks
 node tools/shaddai-buyback-burn-planner.test.js # 21 checks
+node tools/shaddai-buyback-burn.test.js       # 13 checks
+node tools/shaddai-creator-rewards-router.test.js # 16 checks
+node tools/shaddai-holder-airdrop.test.js     # 12 checks
+node tools/shaddai-launch-liquidity.test.js   # 14 checks
+node tools/shaddai-launchpad-bridge.test.js   # 15 checks
 node tools/shaddai-launchpad-readiness.test.js # 19 checks
+node tools/shaddai-paper-league.test.js       # 14 checks
+node tools/shaddai-revenue-share.test.js      # 13 checks
+node tools/shaddai-funding-monitor.test.js    # 17 checks
+node tools/shaddai-hook-checker.test.js       # 16 checks
+node tools/shaddai-kill-switch.test.js        # 16 checks
+node tools/shaddai-mandate-ticket.test.js     # 19 checks
+node tools/shaddai-vault-metrics.test.js      # 17 checks
 node --test tools/shaddai-revenue-airdrop/test/*.test.js # 37 checks
 node --test tools/shaddai-pump-rewards/test/*.test.js # 18 checks
 python3 -m unittest discover -s tools/elixir-mandate-guard -p 'test_*.py' # 34 checks
 node --test tools/elixir-points/test/*.test.js # 44 checks
 node --test tools/elixir-launch-curves/test/*.test.js # 36 checks
-node tools/shaddai-lane-fee-compare.test.js   # 12 checks
-node tools/shaddai-twap-window.test.js        # 13 checks
-node tools/shaddai-code-presence.test.js      # 13 checks
-node tools/shaddai-freshness-grade.test.js    # 13 checks
-node tools/shaddai-connection-proof.js        # live, read-only RPC
+node tools/shaddai-lane-fee-compare.test.js   # 15 checks
+node tools/shaddai-twap-window.test.js        # 17 checks
+node tools/shaddai-code-presence.test.js      # 17 checks
+node tools/shaddai-freshness-grade.test.js    # 15 checks
+node tools/shaddai-troy-bridge.test.js        # 33 checks
 ```
 
 ## Safety posture
@@ -92,4 +134,4 @@ node tools/shaddai-connection-proof.js        # live, read-only RPC
 
 ## License
 
-The tools in this directory are original work contributed for use in this fork. The upstream protocol code in this repository remains under its own license terms.
+The tools in this directory are original Shaddai code under the MIT License (see `../LICENSE`). Troy protocol code is BSL 1.1 and is not included in this repository — Elixir integrates through documented interfaces and read surfaces only.

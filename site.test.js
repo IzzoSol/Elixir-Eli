@@ -1,6 +1,7 @@
 // Elixir site checks — labels on the surface, fail-closed reads, no invented numbers.
 const fs = require('fs');
 const html = fs.readFileSync(__dirname + '/index.html', 'utf8');
+const eli = fs.readFileSync(__dirname + '/eli.html', 'utf8');
 let pass = 0, fail = 0;
 function t(name, ok) { if (ok) { pass++; } else { fail++; console.log('FAIL:', name); } }
 t('title Elixir', html.includes('<title>Elixir'));
@@ -9,15 +10,23 @@ t('LIVE label', html.includes('LIVE read'));
 t('SNAPSHOT label', html.includes('SNAPSHOT'));
 t('SIM label', html.includes('>SIM<'));
 t('PROPOSAL explained', html.includes('PROPOSAL'));
-t('fail-closed UNKNOWN default', html.includes('id="chainId">UNKNOWN') && html.includes('id="blockNum">UNKNOWN'));
+t('fail-closed UNKNOWN default', html.includes('id="chainId">UNKNOWN') && html.includes('id="blockNum">UNKNOWN') && eli.includes('id="chainId">UNKNOWN'));
 t('RPC endpoint', html.includes('https://rpc.elysium.kinetiq.xyz'));
 t('eth_chainId read', html.includes('eth_chainId'));
 t('eth_getCode read', html.includes('eth_getCode'));
-t('Eli ninth agent', html.includes('Eli — governor of Elixir Tech') && html.includes('Ninth agent'));
-t('test counts dated', html.includes('468 checks') && html.includes('2026-12-01'));
+t('Eli ninth agent', html.includes('Eli — governor of Elixir Tech') && html.includes('Ninth agent') && eli.includes('Eli radial medallion') && eli.includes('#005070') && eli.includes('#0C243C') && eli.includes('data-scene="prove"') && eli.includes('prefers-reduced-motion') && !/#60A890|#3080A0|#A0C0B0|#90A890|#D8E4CC/i.test(eli));
+t('test counts dated', html.includes('843 checks') && html.includes('2026-12-02'));
+t('no LIVE-tested drift', !html.includes('LIVE-tested'));
 t('snapshot block named', html.includes('14794725'));
 t('no custody claim', html.includes('No keys') && html.includes('No custody') && html.includes('No signing'));
-t('dashboard link', html.includes('href="dashboard/"'));
+t('dashboard link', html.includes('href="dashboard/"') && html.includes('href="eli.html"') && eli.includes('href="dashboard/"'));
 t('no guaranteed returns', !/guaranteed|risk-free|100% safe/i.test(html));
+const introJs = fs.readFileSync(__dirname + '/assets/intro.js', 'utf8');
+t('no color swatches on display', !/swatch|eli-palette|class="palette"|eli-grounds|chevreul/i.test(html + eli));
+t('no gold or green tints', !/232,193,90|46,230,168|#E8C15A|#2EE6A8/i.test(html + eli));
+t('cinematic intro present', html.includes('id="intro"') && eli.includes('id="intro"') && html.includes('assets/intro.js') && eli.includes('assets/intro.js'));
+t('intro is three.js blues', introJs.includes("from './three.module.js'") && introJs.includes('0x82e0fa') && !/0xe8c15a|0x2ee6a8|0x60a890|0x3080a0/i.test(introJs));
+t('intro reduced-motion + webgl fallback', introJs.includes('prefers-reduced-motion') && introJs.includes('WebGLRenderingContext') && introJs.includes('finishNow'));
+t('intro skippable + phone perf caps', introJs.includes('intro-skip') && introJs.includes('1.5') && introJs.includes('340'));
 console.log(`site tests: ${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

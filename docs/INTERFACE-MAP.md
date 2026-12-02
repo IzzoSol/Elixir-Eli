@@ -18,6 +18,13 @@ Status labels: **PROVEN** means evidence ran; **LOCAL/SIM** means local logic or
 | `shaddai-mandate-health.validateAddressBook` | Elysium chain 99901 + Troy address book | Static consistency check | PROVEN locally against bridge constants and verified record |
 | `shaddai-connection-proof` | Elysium RPC `eth_chainId`, `eth_getCode` | Read-only RPC proof | PROVEN 2026-12-01: chain 99901; bytecode present for 4 checked addresses |
 | `shaddai-read-roundtrip` | PoseidonFeed, PoseidonFeedReader, PriceHistory, MandateFactory, AgentLaneHook via `eth_call`/`eth_getLogs` | Block-pinned ABI round-trips, fail-closed per link | PROVEN 2026-12-01: oracle, PriceHistory/TWAP, lane; mandate account unknown (none exist) |
+| `shaddai-unsigned-tx` | MandateFactory/MandateAccount/HermesHook/PoolManager write surface | Unsigned create/setAgent/setLimits/setPool/swap/register/initialize txs for wallet review | LOCAL/SIM 2026-12-02: signatures read from Troy interface surface; selectors confirmed in live bytecode at block 15391964; setPool/swap paper until a mandate exists |
+| `shaddai-agent-leash` | Signed agent scope (target/selector/cap/recipient/expiry) | Grades proposed agent calls; withdraw-shaped calls always blocked | LOCAL/SIM 2026-12-02: leash violations named TARGET/SELECTOR/PER_TX/RECIPIENT/EXPIRY/WITHDRAW |
+| `shaddai-brakes` | Mandate limits + oracle/TWAP reads | Drawdown-cap, oracle-band, freshness, budget brakes gate emission | LOCAL/SIM 2026-12-02: stale oracle/TWAP emits nothing signable |
+| `shaddai-factory-create-intent` | MandateFactory `create()` | Unsigned create transaction for user wallet | LOCAL/SIM 2026-12-02: calldata encoded (selector 0xefc81a8c); setup txs wait for AccountCreated |
+| `shaddai-sister-pool-helper` | HermesHook `register` + PoolManager `initialize` | Unsigned register + initialize-at-main-price txs; seed schema-only | LOCAL/SIM 2026-12-02: Hermes used as-is; seed calldata withheld (PositionManager unverified) |
+| `shaddai-unsigned-slice-wallet` | TWAP slices -> MandateAccount `swap` | Unsigned slice swap txs + verified Poseidon/PriceHistory read preflights | LOCAL/SIM 2026-12-02: swap calldata only with existing mandate + brakes clear + exact amounts |
+| `shaddai-hypercore-paper` | HyperCore gate + hedged pools | Mocked paper gate wired to kill-switch + passport receipts | LOCAL/SIM 2026-12-02: mocked until HyperCore live evidence exists |
 
 ## Address book
 
