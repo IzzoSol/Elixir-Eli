@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Elixir — Know before you trade</title>
+<meta name="description" content="Elixir is Shaddai's original tooling for the Elysium chain and the Troy protocol: fail-closed reads, mandate health, oracle freshness, and launch planners. No keys. No custody. No signing.">
+<style>
+:root{--bg:#03121d;--bg2:#07263a;--panel:rgba(10,38,56,.72);--line:#1b6a8a;--txt:#eaf7ff;--mut:#a8cade;--acc:#37d5f2;--em:#2ee6a8;--gold:#e8c15a;--bad:#ff8a8a;--ok:#5be8a4}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;color:var(--txt);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(1100px 620px at 50% -12%,#0e4468 0%,var(--bg2) 42%,var(--bg) 78%);min-height:100vh;overflow-x:hidden}
+.aurora{position:fixed;inset:0;pointer-events:none;background:radial-gradient(600px 300px at 18% 8%,rgba(46,230,168,.14),transparent 60%),radial-gradient(700px 340px at 84% 4%,rgba(55,213,242,.16),transparent 60%),radial-gradient(500px 260px at 50% 110%,rgba(232,193,90,.08),transparent 60%)}
+.wrap{max-width:1120px;margin:auto;padding:22px;position:relative}
+nav{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:10px 0 4px}
+.brand{display:flex;gap:10px;align-items:center;font-weight:800;letter-spacing:.14em}
+.brand svg{filter:drop-shadow(0 0 10px rgba(55,213,242,.65))}
+nav .links{display:flex;flex-wrap:wrap;gap:8px}
+nav a{color:var(--txt);text-decoration:none;border:1px solid var(--line);border-radius:99px;padding:7px 14px;font-size:.86rem;background:rgba(6,30,46,.55)}
+nav a:hover{border-color:var(--acc);box-shadow:0 0 14px rgba(55,213,242,.25)}
+.hero{text-align:center;padding:56px 0 10px}
+.kicker{letter-spacing:.32em;font-size:.72rem;color:var(--em);text-transform:uppercase}
+h1{font-size:clamp(2.6rem,7vw,4.6rem);margin:.12em 0 .05em;line-height:1.02;background:linear-gradient(92deg,#eaf7ff 10%,var(--acc) 45%,var(--em) 72%,var(--gold) 105%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{max-width:720px;margin:14px auto;color:var(--mut);font-size:1.08rem}
+.lede b{color:var(--txt)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:24px 0 8px}
+.btn{display:inline-block;text-decoration:none;border-radius:12px;padding:12px 22px;font-weight:700;border:1px solid var(--acc);color:#03222e;background:linear-gradient(92deg,var(--acc),var(--em));box-shadow:0 0 22px rgba(55,213,242,.3)}
+.btn.ghost{background:rgba(6,30,46,.6);color:var(--txt);border-color:var(--line);box-shadow:none}
+.tag{display:inline-block;padding:2px 9px;border-radius:99px;border:1px solid var(--acc);color:var(--acc);font-size:.72rem;letter-spacing:.06em;margin:2px 3px;vertical-align:middle}
+.tag.gold{border-color:var(--gold);color:var(--gold)}.tag.ok{border-color:var(--ok);color:var(--ok)}.tag.bad{border-color:var(--bad);color:var(--bad)}.tag.mut{border-color:var(--line);color:var(--mut)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-top:22px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 0 28px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.05);backdrop-filter:blur(6px)}
+.card h2{margin:.1em 0 .45em;font-size:1.22rem}
+.card h2 .tag{font-size:.66rem}
+.small{font-size:.84rem;color:var(--mut)}
+.stat{font-size:1.9rem;font-weight:800;color:var(--acc)}
+.stat.gold{color:var(--gold)}.stat.em{color:var(--em)}
+section.block{margin-top:26px}
+.tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{width:100%;min-width:620px;border-collapse:collapse;font-size:.88rem}
+td,th{padding:7px 8px;border-bottom:1px solid rgba(27,106,138,.55);text-align:left;vertical-align:top}
+th{white-space:nowrap;color:var(--mut);font-weight:600}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.82em;color:#bfeaff}
+a{color:var(--acc)}
+pre{background:#05202f;border:1px solid rgba(27,106,138,.6);padding:12px;border-radius:12px;overflow:auto;font-size:.82rem}
+.eli{display:grid;grid-template-columns:120px 1fr;gap:18px;align-items:start}
+.eli .orb{width:112px;height:112px;border-radius:50%;background:radial-gradient(circle at 34% 30%,#d8fbff 0%,var(--acc) 34%,#0b5f7d 68%,#04314a 100%);box-shadow:0 0 34px rgba(55,213,242,.5),inset 0 -12px 24px rgba(0,0,0,.35);position:relative}
+.eli .orb:after{content:"";position:absolute;inset:14px;border-radius:50%;border:1px solid rgba(232,193,90,.55)}
+footer{margin:40px 0 10px;text-align:center;color:var(--mut);font-size:.85rem}
+@media(max-width:640px){.eli{grid-template-columns:1fr}.eli .orb{width:88px;height:88px}.hero{padding-top:34px}}
+</style></head><body><div class="aurora"></div><div class="wrap">
+
+<nav>
+  <div class="brand"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2v20M12 2l7 7M12 2L5 9M12 22l7-7M12 22l-7-7" stroke="#37d5f2" stroke-width="1.6"/><circle cx="12" cy="12" r="3.2" fill="#2ee6a8"/></svg>ELIXIR</div>
+  <div class="links">
+    <a href="#live">Live reads</a><a href="#tools">Tools</a><a href="#eli">Eli</a><a href="dashboard/">Dashboard</a><a href="https://github.com/IzzoSol/Elixir-Eli">GitHub</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="kicker">Shaddai · Elysium · Troy</div>
+  <h1>Know before you trade.</h1>
+  <p class="lede">Elixir is Shaddai's original tooling for the <b>Elysium chain</b> and the <b>Troy protocol</b> — mandate health, oracle freshness, live read round-trips, and launch planners, so agents and launchers prove state before anyone signs anything.</p>
+  <p><span class="tag gold">Built by Shaddai</span><span class="tag">No keys</span><span class="tag">No custody</span><span class="tag">No signing</span><span class="tag ok">Fail-closed</span></p>
+  <div class="cta">
+    <a class="btn" href="dashboard/">Open the live dashboard</a>
+    <a class="btn ghost" href="#tools">Browse the tools</a>
+  </div>
+  <p class="small">Every read is proven, stale-labelled, or honestly <b>UNKNOWN</b> — never faked.</p>
+</header>
+
+<section class="block" id="live">
+<div class="grid">
+  <div class="card"><h2>Elysium chain <span class="tag" id="liveTag">LIVE read: pending</span></h2>
+    <p>Chain ID: <span class="stat" id="chainId">UNKNOWN</span></p>
+    <p>Block: <span class="stat em" id="blockNum">UNKNOWN</span></p>
+    <p class="small">Read in your browser via JSON-RPC <code>eth_chainId</code> / <code>eth_blockNumber</code> against <code>rpc.elysium.kinetiq.xyz</code>. If the endpoint fails, this stays UNKNOWN.</p>
+  </div>
+  <div class="card"><h2>Agent-lane hook <span class="tag" id="codeTag">LIVE code check: pending</span></h2>
+    <p>AgentLaneHook code: <span class="stat gold" id="hookCode">UNKNOWN</span></p>
+    <p class="small"><code>eth_getCode</code> at <code>0x98e56008…31E0C4</code> (Troy README, read 2026-12-01). Presence is proven live; behaviour is not claimed from presence alone.</p>
+  </div>
+  <div class="card"><h2>Snapshot proof <span class="tag gold">SNAPSHOT · 2026-12-01</span></h2>
+    <p class="small">Block 14794725, read-roundtrip verifier:</p>
+    <p>Oracle price <span class="tag ok">PROVEN</span> TWAP 3600s <span class="tag ok">PROVEN ≤5 bps</span><br>
+    Agent lane <span class="tag ok">PROVEN config</span> Mandate account <span class="tag bad">UNKNOWN — none exist</span></p>
+    <p class="small">Mandate lane 1500 pips vs public 3000 pips — a config read, labelled SNAPSHOT, not a live quote.</p>
+  </div>
+</div>
+</section>
+
+<section class="block card" id="tools">
+  <h2>The tools <span class="tag ok">468 checks · 32 suites · 0 failed</span> <span class="tag gold">2026-12-01</span></h2>
+  <p class="small">Each tool answers one question and ships with its test file. Run any suite directly: <code>node tools/&lt;tool&gt;.test.js</code></p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Tool</th><th>Question it answers</th><th>State</th></tr></thead>
+    <tbody>
+      <tr><td><code>shaddai-mandate-health</code></td><td>Is this mandate complete, fresh, and safe to prepare against?</td><td><span class="tag ok">LIVE-tested</span></td></tr>
+      <tr><td><code>shaddai-oracle-freshness</code></td><td>Is this price fresh and corroborated, or should we refuse?</td><td><span class="tag ok">LIVE-tested</span></td></tr>
+      <tr><td><code>shaddai-read-roundtrip</code></td><td>Do the live chain reads actually round-trip?</td><td><span class="tag ok">PROVEN</span></td></tr>
+      <tr><td><code>shaddai-lane-quote</code> · <code>lane-fee-compare</code></td><td>What does the mandate lane cost vs the public lane?</td><td><span class="tag gold">SNAPSHOT</span></td></tr>
+      <tr><td><code>elixir-mandate-guard</code></td><td>Do session keys and caps validate?</td><td><span class="tag">SIM</span></td></tr>
+      <tr><td><code>shaddai-kill-switch</code></td><td>Is the kill switch armed and latched correctly?</td><td><span class="tag">SIM</span></td></tr>
+      <tr><td><code>shaddai-hook-checker</code> · <code>hook-registry</code></td><td>Do these hooks pass safety and consistency checks?</td><td><span class="tag">SIM</span></td></tr>
+      <tr><td><code>shaddai-twap-planner</code> · <code>twap-window</code></td><td>How do I slice this trade inside deviation guards?</td><td><span class="tag">SIM</span></td></tr>
+      <tr><td><code>shaddai-launcher-liquidity</code></td><td>What liquidity plan does this launch need?</td><td><span class="tag">SIM</span></td></tr>
+      <tr><td><code>elixir-launch-curves</code></td><td>Bonding curve or LBP — what does the math say?</td><td><span class="tag">SIM</span></td></tr>
+      <tr><td><code>shaddai-revenue-airdrop</code> · <code>elixir-points</code></td><td>How are revenue share, points, and Merkle drops allocated?</td><td><span class="tag">SIM</span></td></tr>
+      <tr><td><code>shaddai-pump-rewards</code></td><td>How do Pump.fun creator rewards route into Troy mandates?</td><td><span class="tag">SIM</span></td></tr>
+      <tr><td><code>shaddai-buyback-burn-planner</code></td><td>What buyback/burn split fits the caps?</td><td><span class="tag">SIM</span></td></tr>
+      <tr><td><code>shaddai-funding-monitor</code> · <code>vault-metrics</code></td><td>What are funding and vault metrics, honestly labelled?</td><td><span class="tag">SIM</span></td></tr>
+      <tr><td><code>dashboard/</code></td><td>What is the protocol state, live and fail-closed?</td><td><span class="tag ok">LIVE reads</span></td></tr>
+    </tbody>
+  </table></div>
+  <p class="small">Full catalogue: <a href="https://github.com/IzzoSol/Elixir-Eli/tree/main/tools">tools on GitHub</a> · Try it: <code>node tools/examples.js</code></p>
+</section>
+
+<section class="block card" id="eli">
+  <div class="eli">
+    <div class="orb" aria-hidden="true"></div>
+    <div>
+      <h2>Eli — governor of Elixir Tech <span class="tag gold">Ninth agent</span> <span class="tag">SIM</span></h2>
+      <p>Eli is Shaddai's ninth agent, governing <b>Elixir Tech</b> — everything we build on Elysium. He carries the full Elixir kit: mandate guard and health, oracle freshness, TWAP and lane quoting, read round-trips, kill switch, signals, and MCP read surfaces — plus blockchain and crypto knowledge across Elysium (chain 99901), Troy, mandates, hooks, oracles, and Solana/Pump.fun context.</p>
+      <p class="small">Eli is an extra agent alongside Asimov. Neither is part of the Shaddai dashboard build or the realm roster yet — Eli's home for now is Elixir Tech, profiled here. Eli prepares; humans sign. Unsigned intents only, Laws enforced (3× max, &gt;5% impact blocked, kill switch, refusal log), cost shown before charge, unknown inputs fail closed. Eli's registry wiring (37 tools · 5 workflows) is validated locally and labelled SIM.</p>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+<div class="grid">
+  <div class="card"><h2>Safety posture</h2>
+    <p class="small">Read-only and paper-first. Elixir holds no keys, signs nothing, custodies nothing. Missing or stale data renders <b>UNKNOWN</b>, never a guessed value. No live funds move through this code.</p>
+  </div>
+  <div class="card"><h2>Honest labels</h2>
+    <p class="small"><span class="tag ok">LIVE</span> proven against the chain now · <span class="tag gold">SNAPSHOT</span> proven at a named block · <span class="tag">SIM</span> works in simulation · <span class="tag mut">PROPOSAL</span> design only. Labels sit on the surface where the claim appears.</p>
+  </div>
+  <div class="card"><h2>License &amp; upstream</h2>
+    <p class="small">Elixir's original code is MIT. Troy protocol code is BSL 1.1 and is not included here — Elixir integrates through documented interfaces and read surfaces only. Upstream Troy contracts are unaudited per their README; this site is not financial advice.</p>
+  </div>
+</div>
+</section>
+
+<footer>
+  <p>Built by Shaddai · <a href="https://github.com/IzzoSol/Elixir-Eli">IzzoSol/Elixir-Eli</a> · Upstream: <a href="https://github.com/troy-protocol/troy-protocol">troy-protocol/troy-protocol</a> · Fork: <a href="https://github.com/IzzoSol/troy-protocol-ShaddaiAI-Izzo-">IzzoSol/troy-protocol-ShaddaiAI-Izzo-</a></p>
+  <p>Know before you trade.</p>
+</footer>
+</div>
+<script>
+(function(){
+  var RPC='https://rpc.elysium.kinetiq.xyz';
+  function rpc(method,params){return fetch(RPC,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:1,method:method,params:params||[]})}).then(function(r){if(!r.ok)throw new Error('rpc');return r.json()}).then(function(j){if(!j||j.result===undefined)throw new Error('rpc');return j.result})}
+  function set(id,v){var e=document.getElementById(id);if(e)e.textContent=v}
+  rpc('eth_chainId').then(function(v){set('chainId',parseInt(v,16));set('liveTag','LIVE read: ok')}).catch(function(){set('liveTag','LIVE read: UNKNOWN')});
+  rpc('eth_blockNumber').then(function(v){set('blockNum',parseInt(v,16).toLocaleString('en-US'))}).catch(function(){});
+  rpc('eth_getCode',['0x98e560081FE827BB718160a0fe5530E87331E0C4','latest']).then(function(v){set('hookCode',v&&v!=='0x'?'PRESENT':'ABSENT');set('codeTag','LIVE code check: ok')}).catch(function(){set('codeTag','LIVE code check: UNKNOWN')});
+})();
+</script>
+</body></html>
